@@ -303,7 +303,7 @@ const I18N = {
       taskEmpty: 'Nazwa zadania nie może być pusta.',
       taskTooShort: 'Nazwa musi mieć co najmniej 2 znaki.',
       taskTooLong: 'Nazwa nie może przekraczać 120 znaków.',
-      taskInvalidChars: 'Nazwa zawiera niedozwolone znaki.',
+      taskInvalidChars: 'Nazwa zawiera znaki, których nie można użyć (np. niewidoczne znaki sterujące).',
       emailInvalid: 'Wpisz poprawny adres e-mail.',
       passwordEmpty: 'Wpisz hasło.',
       nameTooShort: 'Imię musi mieć co najmniej 2 znaki.',
@@ -595,7 +595,7 @@ const I18N = {
       taskEmpty: 'Task name cannot be empty.',
       taskTooShort: 'Name must be at least 2 characters long.',
       taskTooLong: 'Name cannot exceed 120 characters.',
-      taskInvalidChars: 'Name contains invalid characters.',
+      taskInvalidChars: 'Name contains characters that can\u2019t be used (e.g. invisible control characters).',
       emailInvalid: 'Enter a valid email address.',
       passwordEmpty: 'Enter your password.',
       nameTooShort: 'Name must be at least 2 characters long.',
@@ -648,7 +648,9 @@ function t(path, vars) {
   if (str === undefined) str = get(fallback);
   if (str === undefined) return path;
   if (vars && typeof str === 'string') {
-    Object.keys(vars).forEach(k => { str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]); });
+    // Jeden przebieg i podstawianie funkcją: wartość od użytkownika (np. nazwa zadania z „$&" albo „{n}")
+    // nie jest ani interpretowana przez replace(), ani ponownie skanowana pod kątem kolejnych {zmiennych}.
+    str = str.replace(/\{(\w+)\}/g, (m, k) => (Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m));
   }
   return str;
 }
@@ -1542,9 +1544,9 @@ function renderTaskList() {
 
       <div class="task-actions">
         <button class="task-btn edit"   data-action="edit"
-                aria-label="${t('tasks.editAria', { name: escHtml(task.name) })}" title="${t('tasks.editTitle')}">${iconSvg('icon-edit')}</button>
+                aria-label="${escAttr(t('tasks.editAria', { name: task.name }))}" title="${t('tasks.editTitle')}">${iconSvg('icon-edit')}</button>
         <button class="task-btn delete" data-action="delete"
-                aria-label="${t('tasks.deleteAria', { name: escHtml(task.name) })}"  title="${t('tasks.deleteTitle')}">${iconSvg('icon-x')}</button>
+                aria-label="${escAttr(t('tasks.deleteAria', { name: task.name }))}"  title="${t('tasks.deleteTitle')}">${iconSvg('icon-x')}</button>
       </div>
     `;
 
@@ -1643,7 +1645,11 @@ function switchView(viewId) {
 /* ============================================================
    WALIDACJA FORMULARZA
    ============================================================ */
-const VALID_TASK = /^[\p{L}\p{N}\s\-.,!?()]{2,120}$/u;
+/* Nazwa zadania: litery, cyfry, znaki łączone (diakrytyki), CAŁA interpunkcja (- – — : ; / ' " ( ) [ ] ! ? @ # % * itd.),
+   symbole (+ = < > $ € & ^ ~ | emoji…) i spacje. Odrzucane są tylko znaki sterujące i niewidoczne znaki formatujące
+   (np. spacja zerowej szerokości, odwracanie kierunku tekstu), których nie widać, a mogą mylić. ZWJ/ZWNJ zostają,
+   bo składają emoji i niektóre pisma. Bezpieczeństwo zapewnia escapowanie przy każdym wstawieniu do HTML (escHtml/escAttr). */
+const VALID_TASK = /^[\p{L}\p{M}\p{N}\p{P}\p{S}\p{Zs}\u200C\u200D]{2,120}$/u;
 
 function validateName(value, inputId, errorId) {
   const input = document.getElementById(inputId);
