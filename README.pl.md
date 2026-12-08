@@ -57,13 +57,24 @@ Wszystko wpisywane ręcznie i synchronizowane w czasie rzeczywistym — bez impo
 - Synchronizacja zadań w **czasie rzeczywistym** (`onSnapshot`)
 - Każde zadanie to osobny dokument Firestore - brak konfliktów przy równoczesnym zapisie
 - Dark mode, powiadomienia oraz własne priorytety i kategorie synchronizowane między urządzeniami
-- Dane izolowane per konto (`request.auth.uid == userId`)
+- Dane izolowane per konto (`request.auth.uid == userId`) oraz zadania udostępnione właśnie Tobie
 
 ### Zadania
 - Dodawanie, edycja, usuwanie, oznaczanie jako ukończone - aktywne zawsze nad ukończonymi
 - Filtrowanie po statusie (wszystkie / aktywne / ukończone), **priorytecie** i **kategorii**, łączone z wyszukiwaniem live
-- Sortowanie po dacie, priorytecie lub alfabetycznie
+- **Własna kolejność** - przeciąganie zadań (myszą lub palcem) albo strzałki na uchwycie; do tego sortowanie po dacie, priorytecie, terminie lub alfabetycznie
 - Modal potwierdzenia zamiast natywnego `confirm()`
+
+### Szczegóły zadania
+- Kliknięcie zadania rozwija je: **opis**, **termin** i **lista podpunktów**
+- Na pierwszy rzut oka: termin (wyróżniony, gdy dziś lub po terminie), postęp podpunktów, znacznik notatki
+- Wyszukiwarka przeszukuje też opisy i podpunkty; eksport TXT/JSON je zawiera
+
+### Udostępnianie
+- Udostępnij zadanie innej osobie po **e-mailu** (do 20 osób), dostęp możesz cofnąć w każdej chwili
+- Odbiorca widzi je w zakładce **„Udostępnione dla mnie”**, może odhaczać zadanie i podpunkty albo usunąć je ze swojej listy - treści nie zmieni
+- Zmiany widać **na żywo** po obu stronach, razem z informacją, kto zmienił ostatnio
+- Wymaga konta ze zweryfikowanym e-mailem po obu stronach (niedostępne w trybie gościa)
 
 ### Własne priorytety i kategorie
 - **Zakładki w Ustawieniach** - Ogólne, Priorytety, Kategorie
@@ -90,6 +101,7 @@ Wszystko wpisywane ręcznie i synchronizowane w czasie rzeczywistym — bez impo
 - Obowiązkowy checkbox zgody przy rejestracji
 - **Usuń konto** - trwale usuwa konto Firebase Auth i wszystkie dane z Firestore
 - Eksport danych jako realizacja prawa do przenoszenia
+- Usunięcie konta usuwa też Twój adres z zadań udostępnionych Ci przez innych
 
 ### Mobile
 - Obsługa iOS safe-area (notch / Dynamic Island)
@@ -109,6 +121,7 @@ Wszystko wpisywane ręcznie i synchronizowane w czasie rzeczywistym — bez impo
 | Ikony | [Phosphor Icons](https://phosphoricons.com/) (MIT), wbudowane jako lokalny sprite SVG |
 | Czcionki | Fraunces (display), Instrument Sans (UI) |
 | Hosting | GitHub Pages |
+| Testy | Testy reguł bezpieczeństwa Firestore na lokalnym emulatorze (bez zależności npm) |
 
 ## Architektura
 
@@ -120,7 +133,13 @@ TaskManager/
 ├── styles/
 │   └── style.css           # Pełny arkusz stylów (theming, layout, komponenty)
 ├── scripts/
-│   └── app.js              # Stan aplikacji, Firebase, renderowanie, słownik i18n
+│   ├── app.js              # Stan aplikacji, Firebase, renderowanie, słownik i18n
+│   ├── task-details.js     # Opis, termin, podpunkty, karta zadania
+│   ├── reorder.js          # Kolejność: przeciąganie i klawiatura
+│   └── sharing.js          # Udostępnianie po e-mailu, „Udostępnione dla mnie”
+├── firestore.rules         # Reguły bezpieczeństwa
+├── firestore.indexes.json  # Indeks collection group dla udostępniania
+├── tests/                  # Testy reguł bezpieczeństwa
 ├── screenshots/            # Zrzuty ekranu do README
 ├── README.md               # English version
 └── README.pl.md            # Ten plik
@@ -130,6 +149,8 @@ TaskManager/
 
 - **Bez frameworka, bez builda** - czysty HTML/CSS/JS wdrażany prosto na GitHub Pages. Nic do kompilacji, nic do zepsucia.
 - **Jedno zadanie = jeden dokument Firestore** - eliminuje konflikty zapisu i upraszcza synchronizację; `onSnapshot` robi resztę.
+- **Udostępnianie bez kopii** - zadanie zostaje w kolekcji właściciela z listą `sharedWith`, a odbiorcy znajdują je zapytaniem collection group, więc nie ma dwóch wersji do uzgadniania. Częściowe zapisy `update()` sprawiają, że jedna strona nie nadpisuje drugiej.
+- **Uprawnień odbiorcy pilnują reguły, nie interfejs** - nawet zmodyfikowany klient nie zmieni treści, nie doda osób i nie przeczyta innych zadań.
 - **Odczyt offline-first** - `localStorage` czytany jest jako pierwszy przy starcie, potem uzgadniany z Firestore po jego odpowiedzi.
 - **i18n przez atrybuty, nie bibliotekę** - `data-i18n` / `data-i18n-placeholder` / `data-i18n-html` na elementach, aplikowane jednym przebiegiem `applyLanguage()`; zero zależności.
 - **Nuklearny reset border-radius** - każdy element ma domyślnie ostre kąty (`* { border-radius: 0 }`), z dwoma świadomymi wyjątkami (przełącznik toggle, awatary) dla ostrego stylu „notatnika".
@@ -157,16 +178,16 @@ python -m http.server 3000
 
 Konfiguracja Firebase znajduje się bezpośrednio w `scripts/app.js` (`FIREBASE_CONFIG`) - podmień na klucze swojego projektu, żeby uruchomić na własnym backendzie.
 
-### Reguły Firestore
+### Reguły i indeks Firestore
+Reguły są w [`firestore.rules`](firestore.rules): właściciel ma pełny dostęp do swoich danych, a osoby, którym udostępniono zadanie (tylko ze zweryfikowanym e-mailem), mogą je czytać, odhaczać i usunąć ze swojej listy - nic więcej. Lista „Udostępnione dla mnie” wymaga indeksu collection group z [`firestore.indexes.json`](firestore.indexes.json).
+
+```bash
+firebase deploy --only firestore
 ```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
+
+Test reguł na lokalnym emulatorze (wymaga Javy i `firebase-tools`):
+```bash
+firebase emulators:exec --only firestore --project demo-taskmanager "node tests/firestore-rules.test.mjs"
 ```
 
 ### Autoryzowane domeny
@@ -185,6 +206,10 @@ service cloud.firestore {
 | Logowanie Google OAuth | ✅ |
 | Usunięcie konta (RODO) | ✅ |
 | Własne priorytety i kategorie (dodawanie / edycja / kolejność / usuwanie) | ✅ |
+| Ręczna kolejność: przeciąganie, klawiatura, zapamiętywanie | ✅ |
+| Szczegóły zadania: opis, termin, podpunkty | ✅ |
+| Udostępnianie między dwoma kontami, na żywo (emulator) | ✅ |
+| Reguły bezpieczeństwa - 42 przypadki zezwól/odrzuć (emulator) | ✅ |
 | Filtrowanie po priorytecie i kategorii | ✅ |
 | Przełączanie języka PL/EN | ✅ |
 | Konsola — 0 błędów | ✅ |

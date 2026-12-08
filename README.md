@@ -57,13 +57,24 @@ Everything is entered by hand and synced in real time — no calendar imports, n
 - **Real-time** task synchronization (`onSnapshot`)
 - Each task is its own Firestore document - no conflicts on concurrent writes
 - Dark mode, notification preferences and your custom priorities/categories synced across devices
-- Data isolated per account (`request.auth.uid == userId`)
+- Data isolated per account (`request.auth.uid == userId`), plus tasks explicitly shared with you
 
 ### Tasks
 - Add, edit, delete, mark as done - active tasks always shown above completed ones
 - Filtering by status (all / active / done), **priority** and **category**, combinable with live search
-- Sorting by date, priority, or alphabetically
+- **Your own order** - drag tasks (mouse or finger) or use the arrow keys on the handle; also sort by date, priority, due date or alphabetically
 - Confirmation modal replacing the native `confirm()`
+
+### Task details
+- Click a task to expand it: **description**, **due date** and a **checklist of subtasks**
+- At a glance: due date (highlighted when today or overdue), subtask progress, a note marker
+- Search also looks inside descriptions and subtasks; TXT/JSON export includes them
+
+### Sharing
+- Share a task with another person by **email** (up to 20 people), revoke access at any time
+- They find it under **"Shared with me"**, can tick off the task and its subtasks, or remove it from their list - they cannot edit the content
+- Changes show up **live** on both sides, with who made the last change
+- Requires an account with a verified email on both sides (not available in guest mode)
 
 ### Custom priorities and categories
 - **Settings tabs** - General, Priorities, Categories
@@ -90,6 +101,7 @@ Everything is entered by hand and synced in real time — no calendar imports, n
 - Mandatory consent checkbox at registration
 - **Delete account** - permanently removes the Firebase Auth account and all Firestore data
 - Data export as the right to portability
+- Deleting an account also removes your address from tasks others shared with you
 
 ### Mobile
 - iOS safe-area support (notch / Dynamic Island)
@@ -109,6 +121,7 @@ Everything is entered by hand and synced in real time — no calendar imports, n
 | Icons | [Phosphor Icons](https://phosphoricons.com/) (MIT), inlined as a local SVG sprite |
 | Fonts | Fraunces (display), Instrument Sans (UI) |
 | Hosting | GitHub Pages |
+| Tests | Firestore security rules tests on the local emulator (no npm dependencies) |
 
 ## Architecture
 
@@ -120,7 +133,13 @@ TaskManager/
 ├── styles/
 │   └── style.css           # Full stylesheet (theming, layout, components)
 ├── scripts/
-│   └── app.js              # App state, Firebase, rendering, i18n dictionary
+│   ├── app.js              # App state, Firebase, rendering, i18n dictionary
+│   ├── task-details.js     # Description, due date, subtasks, the task card
+│   ├── reorder.js          # Drag-and-drop and keyboard ordering
+│   └── sharing.js          # Sharing by email, "Shared with me"
+├── firestore.rules         # Security rules
+├── firestore.indexes.json  # Collection-group index for sharing
+├── tests/                  # Security rules tests
 ├── screenshots/            # README screenshots
 ├── README.md               # This file
 └── README.pl.md            # Polish version
@@ -130,6 +149,8 @@ TaskManager/
 
 - **No framework, no build step** - plain HTML/CSS/JS deployed straight to GitHub Pages. Nothing to compile, nothing to break.
 - **One task = one Firestore document** - avoids write conflicts and keeps sync simple; `onSnapshot` handles the rest.
+- **Sharing without copies** - the task stays in the owner's collection with a `sharedWith` list; recipients find it with a collection-group query, so there is nothing to keep in sync twice. Partial `update()` writes keep one side from overwriting the other.
+- **Recipient permissions enforced by rules, not by the UI** - a modified client still cannot change the content, add people or read other tasks.
 - **Offline-first reads** - `localStorage` is read first on load, then reconciled with Firestore once it responds.
 - **i18n via attributes, not a library** - `data-i18n` / `data-i18n-placeholder` / `data-i18n-html` on elements, applied in one pass by `applyLanguage()`; zero dependencies.
 - **Nuclear border-radius reset** - every element is squared off by default (`* { border-radius: 0 }`), with two deliberate exceptions (the toggle switch, avatars) for a sharp "notebook" look.
@@ -157,16 +178,16 @@ python -m http.server 3000
 
 Firebase config lives directly in `scripts/app.js` (`FIREBASE_CONFIG`) - swap in your own project's keys to run it against your own backend.
 
-### Firestore rules
+### Firestore rules and index
+The rules live in [`firestore.rules`](firestore.rules): owners have full access to their own data; the people a task is shared with (verified email only) can read it, tick it off and remove themselves - nothing else. The "Shared with me" list needs the collection-group index from [`firestore.indexes.json`](firestore.indexes.json).
+
+```bash
+firebase deploy --only firestore
 ```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
+
+Test the rules on the local emulator (needs Java and `firebase-tools`):
+```bash
+firebase emulators:exec --only firestore --project demo-taskmanager "node tests/firestore-rules.test.mjs"
 ```
 
 ### Authorized domains
@@ -185,6 +206,10 @@ service cloud.firestore {
 | Google OAuth sign-in | ✅ |
 | Account deletion (GDPR) | ✅ |
 | Custom priorities & categories (add / edit / reorder / delete) | ✅ |
+| Manual ordering: drag, keyboard, persistence | ✅ |
+| Task details: description, due date, subtasks | ✅ |
+| Sharing between two accounts, live (emulator) | ✅ |
+| Security rules - 42 allow/deny cases (emulator) | ✅ |
 | Filtering by priority and category | ✅ |
 | PL/EN language switching | ✅ |
 | Console — 0 errors | ✅ |

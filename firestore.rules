@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Tylko zweryfikowany adres – inaczej ktoś mógłby założyć konto na cudzy e-mail i czytać udostępnione mu zadania
+    function verifiedEmail() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    // Zadanie udostępnione właśnie mnie
+    function sharedWithMe() {
+      return verifiedEmail() && myEmail() in resource.data.sharedWith;
+    }
+
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    // Właściciel udostępnia wyłącznie pod własnym adresem (bez podszywania się) i maksymalnie 20 osobom
+    function validSharing() {
+      let shared = request.resource.data.get('sharedWith', []);
+      return shared is list
+        && (shared.size() == 0
+            || (verifiedEmail()
+                && shared.size() <= 20
+                && request.resource.data.shareInfo.ownerEmail == myEmail()));
+    }
+
+    match /users/{userId} {
+      // Ustawienia użytkownika (tryb ciemny, priorytety, kategorie) – tylko właściciel
+      allow read, write: if isOwner(userId);
+
+      match /tasks/{taskId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validSharing();
+
+        // Odbiorca: odhaczanie zadania i podpunktów, nic więcej
+        allow update: if sharedWithMe()
+          && changedOnly(['done', 'doneSubtasks', 'lastActivity'])
+          && request.resource.data.done is bool
+          && request.resource.data.get('doneSubtasks', []) is list
+          && request.resource.data.get('doneSubtasks', []).size() <= 30
+          && request.resource.data.lastActivity.keys().hasOnly(['by', 'at'])
+          && request.resource.data.lastActivity.by == myEmail()
+          && request.resource.data.lastActivity.at is number;
+
+        // Odbiorca: „usuń z mojej listy” – może zdjąć z udostępnienia wyłącznie siebie
+        // i przy okazji skasować wpis o ostatniej zmianie, jeśli to jego adres (RODO)
+        allow update: if sharedWithMe()
+          && changedOnly(['sharedWith', 'lastActivity'])
+          && request.resource.data.sharedWith == resource.data.sharedWith.removeAll([myEmail()])
+          && (request.resource.data.get('lastActivity', null) == resource.data.get('lastActivity', null)
+              || (!('lastActivity' in request.resource.data) && resource.data.lastActivity.by == myEmail()));
+      }
+    }
+
+    // Lista „Udostępnione dla mnie” – zapytanie po wszystkich kolekcjach „tasks”
+    match /{path=**}/tasks/{taskId} {
+      allow read: if sharedWithMe();
+    }
+  }
+}

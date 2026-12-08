@@ -525,6 +525,8 @@ input[type="text"],
 input[type="search"],
 input[type="email"],
 input[type="password"],
+input[type="date"],
+textarea,
 select {
   padding: .6rem .85rem;
   border: 1.5px solid var(--border);
@@ -546,7 +548,12 @@ select {
   padding-right: 2rem;
 }
 
+textarea { resize: vertical; min-height: 4.5rem; line-height: 1.45; font-family: inherit; }
+input[type="date"] { min-height: 2.6rem; color-scheme: light; }
+[data-theme="dark"] input[type="date"] { color-scheme: dark; }
+
 input:focus,
+textarea:focus,
 select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(200,74,24,.12);
@@ -704,18 +711,24 @@ select.is-filtered {
 /* ================================================================
    TASK LIST — Flexbox #3
 ================================================================ */
-#task-list {
+#task-list,
+#shared-list {
   display: flex;
   flex-direction: column;
   gap: .5rem;
 }
 
+#task-list[hidden],
+#shared-list[hidden],
+#task-form[hidden],
+#sort-select[hidden],
+.attr-filters[hidden] { display: none !important; }
+
 /* Task Item */
 .task-item {
   /* Flexbox #3 */
   display: flex;
-  align-items: center;
-  gap: var(--sp-md);
+  flex-direction: column;
 
   background: var(--bg-card);
   border: 1.5px solid var(--border);
@@ -735,11 +748,15 @@ select.is-filtered {
   transform: translateX(3px);
 }
 
+/* rozwinięta lub przeciągana karta nie „odjeżdża" pod kursorem */
+.task-item.expanded:hover,
+.task-item.dragging { transform: none; }
+
 /* Lewa krawędź = kolor priorytetu zadania (--pc ustawia klasa pc-<kolor>) */
 .task-item       { border-left-color: var(--pc, var(--border)); }
 .task-item:hover { border-left-color: var(--pc, var(--accent)); }
 
-.task-item.done {
+.task-item.done:not(.expanded) {
   opacity: .52;
   border-left-color: var(--border) !important;
 }
@@ -782,12 +799,26 @@ select.is-filtered {
   min-width: 0;
 }
 
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+}
+
 .task-name {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
   font-weight: 600;
   font-size: .9rem;
   line-height: 1.35;
   color: var(--text-primary);
-  /* wrap on mobile */
+  overflow-wrap: anywhere;
 }
 
 .task-meta {
@@ -843,6 +874,7 @@ select.is-filtered {
 }
 
 .task-item:hover .task-actions,
+.task-item.expanded .task-actions,
 .task-item:focus-within .task-actions {
   opacity: 1;
 }
@@ -862,6 +894,247 @@ select.is-filtered {
 .task-btn:hover               { background: var(--bg-subtle); color: var(--text-primary); }
 .task-btn:disabled            { opacity: .3; cursor: not-allowed; background: none; color: var(--text-muted); }
 .task-btn.delete:hover        { background: var(--danger-light); color: var(--danger); }
+
+.task-expand { flex-shrink: 0; margin-left: calc(var(--sp-sm) * -1); }
+
+/* Uchwyt przeciągania (tylko przy „Własnej kolejności") */
+.drag-handle {
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 32px;
+  margin: 0 calc(var(--sp-sm) * -1) 0 calc(var(--sp-sm) * -1);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: grab;
+  touch-action: none;           /* palec przeciąga kartę zamiast przewijać stronę */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drag-handle:hover { color: var(--text-primary); }
+.drag-handle:focus-visible { outline: 2px solid var(--accent); }
+
+.task-item.dragging {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+  opacity: .92;
+  z-index: 2;
+}
+
+.task-item.dragging .drag-handle { cursor: grabbing; color: var(--accent); }
+
+/* Wskaźniki: termin, opis, udostępnienie */
+.badge-due    { color: var(--text-secondary); border-color: var(--border); }
+.badge-due.is-today   { color: var(--warning); border-color: var(--warning); }
+.badge-due.is-overdue { color: var(--danger);  border-color: var(--danger); background: var(--danger-light); }
+.badge-shared { color: var(--accent); border-color: var(--accent); }
+
+.task-flag { display: inline-flex; font-size: .8rem; color: var(--text-muted); }
+
+.task-from {
+  font-size: .7rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Rozwinięte szczegóły */
+.task-details {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  margin-top: .75rem;
+  padding-top: .75rem;
+  border-top: 1px dashed var(--border);
+  animation: fadeUp .2s ease both;
+}
+
+.task-desc {
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task-line {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .78rem;
+  color: var(--text-secondary);
+}
+
+.task-line.muted      { color: var(--text-muted); }
+.task-line .is-today   { color: var(--warning); }
+.task-line .is-overdue { color: var(--danger); }
+
+.subtasks { display: flex; flex-direction: column; gap: .15rem; list-style: none; }
+
+.subtask { display: flex; align-items: center; gap: .6rem; min-height: 30px; }
+
+.subtask-check {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem;
+  color: #fff;
+  background: transparent;
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+
+.subtask-check:hover { border-color: var(--accent); }
+.subtask.done .subtask-check { background: var(--success); border-color: var(--success); }
+
+.subtask-text { flex: 1; min-width: 0; font-size: .84rem; overflow-wrap: anywhere; }
+.subtask.done .subtask-text { text-decoration: line-through; color: var(--text-muted); }
+
+.subtask-add { display: flex; gap: var(--sp-sm); }
+.subtask-add input { flex: 1; min-width: 0; padding-top: .4rem; padding-bottom: .4rem; }
+.subtask-add .btn { padding: .4rem var(--sp-md); }
+
+/* Przyciski akcji pod szczegółami — tylko na wąskich ekranach (na szerokich są w nagłówku karty) */
+.task-details-actions { display: none; flex-wrap: wrap; gap: var(--sp-sm); }
+
+/* Ekrany dotykowe nie mają „najechania" — akcje zawsze widoczne */
+@media (hover: none) {
+  .task-actions { opacity: 1; }
+}
+
+/* Zakładki „Moje / Udostępnione dla mnie" */
+.tasks-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: var(--sp-lg);
+  max-width: 100%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+}
+
+.tasks-tabs[hidden] { display: none !important; }
+
+.tasks-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .45rem var(--sp-lg);
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.tasks-tab:hover:not(.active) { background: var(--bg-subtle); color: var(--text-primary); }
+.tasks-tab.active             { background: var(--accent); color: #fff; }
+
+.tab-count {
+  min-width: 1.3rem;
+  padding: 0 4px;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.tasks-tab.active .tab-count { background: #fff; }
+.tab-count[hidden] { display: none; }
+
+/* „Szczegóły" w formularzu dodawania */
+.details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: var(--sp-md);
+  padding: 0;
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.details-toggle:hover,
+.details-toggle[aria-expanded="true"] { color: var(--accent); }
+
+.add-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-md);
+}
+
+.add-details[hidden] { display: none !important; }
+
+.form-group--date { max-width: 220px; }
+
+/* Okno edycji: opis, termin, podpunkty */
+#edit-form { display: flex; flex-direction: column; gap: var(--sp-sm); }
+
+.subtask-editor { border: none; min-width: 0; }
+
+.subtask-editor legend {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-muted);
+  margin-bottom: .4rem;
+}
+
+#edit-subtasks { display: flex; flex-direction: column; gap: .35rem; margin-bottom: .5rem; }
+.subtask-row   { display: flex; align-items: center; gap: .4rem; }
+.subtask-row input { flex: 1; min-width: 0; }
+
+/* Okno udostępniania */
+.share-task-name {
+  font-weight: 700;
+  margin-bottom: var(--sp-md);
+  overflow-wrap: anywhere;
+}
+
+.share-row { display: flex; gap: var(--sp-sm); }
+.share-row input { flex: 1; min-width: 0; }
+
+.share-hint {
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-md);
+}
+
+.share-list-title {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-muted);
+  margin-bottom: .5rem;
+}
+
+.share-list { display: flex; flex-direction: column; gap: .35rem; list-style: none; }
+
+.share-list li {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem var(--sp-sm) .35rem var(--sp-md);
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border);
+}
+
+.share-list .share-none { color: var(--text-muted); font-size: .8rem; padding: .6rem var(--sp-md); }
+.share-email { flex: 1; min-width: 0; font-size: .85rem; overflow-wrap: anywhere; }
+a.task-btn { text-decoration: none; }
 
 /* Empty state */
 .empty-state {
@@ -1382,6 +1655,9 @@ select.is-filtered {
   padding: var(--sp-xl);
   width: 100%;
   max-width: 500px;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
   box-shadow: var(--shadow-lg);
   animation: modalPop .22s ease both;
 }
@@ -2250,8 +2526,29 @@ body.guest-mode main {
   .stat-value   { font-size: 2.2rem; }
 
   .task-item       { padding: var(--sp-sm) var(--sp-md); }
-  .task-meta       { display: none; }
-  .task-name       { white-space: normal; overflow: visible; text-overflow: clip; }
+  /* na telefonie zostają tylko ważne wskaźniki: termin, podpunkty, opis, udostępnienie */
+  .task-meta       { margin-top: .15rem; }
+  .task-meta .badge-prio,
+  .task-meta .badge-category,
+  .task-meta .task-date { display: none; }
+  .task-from       { flex-basis: 100%; }
+  .task-main       { gap: var(--sp-sm); }
+  .drag-handle     { margin-left: calc(var(--sp-sm) * -1); margin-right: 0; }
+  .task-expand     { margin-left: 0; width: 34px; height: 34px; }
+  .task-main .task-actions { display: none; }
+  .task-details-actions    { display: flex; }
+  .task-details-actions .task-btn {
+    width: auto; height: auto;
+    gap: .4rem;
+    padding: .45rem .7rem;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border);
+  }
+  .task-details-actions .task-btn::after { content: attr(title); font-size: .76rem; font-weight: 600; }
+  .tasks-tabs      { display: flex; width: 100%; }
+  .tasks-tab       { flex: 1; padding: .5rem .25rem; }
+  .tasks-tab[data-tasks-tab="shared"] { flex: 2; white-space: nowrap; }
+  .form-group--date { max-width: none; }
 
   .modal-content   { border-radius: var(--r-lg); }
 
@@ -2265,7 +2562,9 @@ body.guest-mode main {
   .auth-divider { margin: var(--sp-sm) 0; }
   .auth-panel .form-group { margin-bottom: 8px; }
   input[type="text"], input[type="email"],
-  input[type="password"], input[type="search"], select { padding: .5rem .8rem; }
+  input[type="password"], input[type="search"], input[type="date"], textarea, select { padding: .5rem .8rem; }
+  select { padding-right: 1.8rem; text-overflow: ellipsis; }   /* miejsce na strzałkę */
+  .attr-filters select { font-size: .79rem; padding-left: .6rem; padding-right: 1.5rem; background-position: right .5rem center; }
   .auth-submit  { padding: .65rem; margin-top: 4px; }
   .guest-divider { margin-top: var(--sp-sm); }
   .guest-btn-prominent { padding: .7rem var(--sp-md); font-size: .9rem; margin-top: var(--sp-xs); }

@@ -11,3 +11,7 @@ desktop.ini
 .vscode/
 *.swp
 *~
+
+# Emulatory Firebase
+*-debug.log
+.firebase/

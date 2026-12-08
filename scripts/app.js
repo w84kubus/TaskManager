@@ -134,6 +134,32 @@ const I18N = {
       filterCategoryAria: 'Filtruj według kategorii',
       allPriorities: 'Wszystkie priorytety',
       allCategories: 'Wszystkie kategorie',
+      sortManual: 'Własna kolejność',
+      sortDue: 'Termin (najbliższe)',
+      detailsToggle: 'Szczegóły',
+      descLabel: 'Opis',
+      descPlaceholder: 'Dodatkowe informacje, linki, notatki…',
+      dueLabel: 'Termin',
+      subtasksLabel: 'Podpunkty',
+      subtaskPlaceholder: 'Nowy podpunkt…',
+      addSubtask: 'Dodaj',
+      addSubtaskModal: 'Dodaj podpunkt',
+      removeSubtask: 'Usuń podpunkt: {name}',
+      checkSubtask: 'Podpunkt: {name}',
+      subtasksLimit: 'Osiągnięto limit podpunktów ({max})',
+      progressAria: 'Podpunkty: {done} z {total}',
+      hasNotes: 'Ma opis',
+      noDetails: 'Brak dodatkowych szczegółów.',
+      lastChange: 'Ostatnia zmiana: {by} · {when}',
+      expandAria: 'Pokaż szczegóły: {name}',
+      collapseAria: 'Ukryj szczegóły: {name}',
+      dragTitle: 'Przeciągnij, aby zmienić kolejność',
+      dragAria: 'Zmień kolejność: {name}. Przeciągnij albo użyj strzałek w górę i w dół.',
+      movedAnnounce: 'Przeniesiono „{name}” na pozycję {pos} z {total}.',
+      dueToday: 'Dzisiaj',
+      dueTomorrow: 'Jutro',
+      dueYesterday: 'Wczoraj',
+      overdue: 'Po terminie',
       sortDateDesc: 'Najnowsze',
       sortDateAsc: 'Najstarsze',
       sortPriorityHigh: 'Priorytet ↑',
@@ -208,6 +234,50 @@ const I18N = {
         'icon-paw': 'Zwierzęta', 'icon-star': 'Gwiazdka', 'icon-lightbulb': 'Pomysły', 'icon-code': 'Kod',
       },
     },
+    share: {
+      tabMine: 'Moje',
+      tabShared: 'Udostępnione dla mnie',
+      subtitle: 'Zadania, które udostępniły Ci inne osoby',
+      tabsAria: 'Czyje zadania pokazać',
+      share: 'Udostępnij',
+      shareAria: 'Udostępnij zadanie: {name}',
+      modalTitle: 'Udostępnij zadanie',
+      emailLabel: 'E-mail osoby',
+      emailPlaceholder: 'np. ania@przyklad.pl',
+      submit: 'Udostępnij',
+      submitting: 'Udostępniam…',
+      hint: 'Osoba zobaczy zadanie po zalogowaniu na konto z tym adresem. Może je odhaczać i zaznaczać podpunkty, ale nie zmieni treści.',
+      recipientsTitle: 'Mają dostęp',
+      none: 'Nikomu jeszcze nie udostępniono.',
+      remove: 'Cofnij dostęp',
+      removeAria: 'Cofnij dostęp: {email}',
+      mail: 'Powiadom e-mailem',
+      mailAria: 'Powiadom e-mailem: {email}',
+      mailSubject: 'Udostępniam Ci zadanie w TaskManagerze',
+      mailBody: 'Cześć! Udostępniam Ci zadanie „{name}”. Zaloguj się adresem {email} na {url} i otwórz zakładkę „Udostępnione dla mnie”.',
+      errInvalid: 'Podaj poprawny adres e-mail',
+      errSelf: 'To Twój własny adres',
+      errDuplicate: 'Ta osoba ma już dostęp',
+      errLimit: 'Można udostępnić maksymalnie {max} osobom',
+      errOffline: 'Brak połączenia z internetem',
+      errFailed: 'Nie udało się udostępnić. Spróbuj ponownie za chwilę.',
+      errWrite: 'Nie udało się zapisać zmiany',
+      guestMsg: 'Udostępnianie wymaga konta. Zaloguj się, aby dzielić zadania z innymi.',
+      from: 'Od: {from}',
+      sharedBadgeAria: 'udostępnione osobom: {n}',
+      leave: 'Usuń z mojej listy',
+      leaveAria: 'Usuń z mojej listy: {name}',
+      leaveTitle: 'Usunąć z listy?',
+      leaveMsg: 'Zadanie „{name}” zniknie z Twojej listy. Właściciel nadal je ma i może udostępnić je ponownie.',
+      loading: 'Wczytywanie…',
+      unavailable: 'Udostępnianie jest chwilowo niedostępne',
+      unavailableHint: 'Spróbuj ponownie za jakiś czas.',
+      emptyTitle: 'Nikt jeszcze niczego Ci nie udostępnił',
+      emptyHint: 'Zadania udostępnione na adres {email} pojawią się tutaj.',
+      emptyFiltered: 'Brak zadań pasujących do filtra',
+      deleteTitle: 'Usunąć udostępnione zadanie?',
+      deleteMsg: 'Zadanie „{name}” zniknie także u osób, którym je udostępniono: {emails}.',
+    },
     modal: { editTitle: 'Edytuj zadanie', cancel: 'Anuluj', save: 'Zapisz zmiany', confirm: 'Potwierdź' },
     footer: {
       copyright: '© 2026 TaskManager. Wszelkie prawa zastrzeżone.',
@@ -217,7 +287,7 @@ const I18N = {
     },
     privacy: {
       title: 'Polityka Prywatności',
-      updated: 'Ostatnia aktualizacja: 18 kwietnia 2026 r.',
+      updated: 'Ostatnia aktualizacja: 9 grudnia 2026 r.',
       h1: '1. Administrator danych osobowych',
       p1: 'Administratorem danych osobowych jest właściciel aplikacji TaskManager dostępnej pod adresem <strong>https://w84kubus.github.io/TaskManager/</strong> (dalej: „Administrator"). Kontakt: profil GitHub <a href="https://github.com/w84kubus" target="_blank" rel="noopener">github.com/w84kubus</a>.',
       h2: '2. Jakie dane zbieramy',
@@ -225,6 +295,7 @@ const I18N = {
       d2: '<strong>Imię</strong> — podawane dobrowolnie przy rejestracji, wyświetlane w interfejsie',
       d3: '<strong>Treść zadań</strong> — zadania dodawane przez użytkownika (mogą zawierać dane osobowe)',
       d4: '<strong>Ustawienia aplikacji</strong> — tryb ciemny, preferencje powiadomień, własne priorytety i kategorie',
+      d5: '<strong>Udostępnione zadania</strong> — gdy udostępnisz zadanie, wskazane osoby widzą jego nazwę, opis, termin, podpunkty, Twoje imię i adres e-mail oraz adresy pozostałych odbiorców',
       p2: 'Nie zbieramy danych o lokalizacji, numerów telefonów ani informacji płatniczych.',
       h3: '3. Cel i podstawa prawna przetwarzania',
       l1: 'Świadczenie usługi (obsługa konta, synchronizacja zadań) — <strong>art. 6 ust. 1 lit. b RODO</strong> (wykonanie umowy)',
@@ -236,7 +307,7 @@ const I18N = {
       f2: '<strong>Firebase Firestore</strong> — przechowywanie zadań i ustawień',
       p4: 'Google LLC stosuje standardowe klauzule umowne (SCC) zapewniające ochronę danych zgodną z RODO. Polityka prywatności Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.',
       h5: '5. Okres przechowywania danych',
-      p5: 'Dane są przechowywane do momentu <strong>usunięcia konta</strong> przez użytkownika. Usunięcie konta powoduje trwałe usunięcie wszystkich danych z Firebase Authentication i Firestore. Opcja usunięcia konta dostępna jest w sekcji <strong>Ustawienia → Usuń konto</strong>.',
+      p5: 'Dane są przechowywane do momentu <strong>usunięcia konta</strong> przez użytkownika. Usunięcie konta powoduje trwałe usunięcie wszystkich danych z Firebase Authentication i Firestore. Usunięcie konta usuwa też Twój adres z zadań udostępnionych Ci przez inne osoby. Opcja usunięcia konta dostępna jest w sekcji <strong>Ustawienia → Usuń konto</strong>.',
       h6: '6. Prawa użytkownika (RODO)',
       r1: '<strong>Prawo dostępu</strong> — możesz pobrać swoje dane (Ustawienia → Eksportuj JSON)',
       r2: '<strong>Prawo do sprostowania</strong> — możesz edytować swoje zadania w aplikacji',
@@ -247,7 +318,7 @@ const I18N = {
       h7: '7. Pliki cookie i pamięć lokalna',
       p6: 'Aplikacja nie używa plików cookie. Korzysta z <strong>localStorage</strong> przeglądarki wyłącznie do przechowywania informacji o sesji gościa i lokalnych ustawień. Dane te nie są przesyłane do zewnętrznych serwerów przez samą aplikację.',
       h8: '8. Bezpieczeństwo danych',
-      p7: 'Hasła nigdy nie są przechowywane w postaci jawnej — są hashowane przez Firebase Authentication. Dostęp do danych w Firestore jest chroniony regułami bezpieczeństwa: każdy użytkownik ma dostęp wyłącznie do własnych danych (<code>request.auth.uid == userId</code>). Komunikacja z serwerami Firebase odbywa się wyłącznie przez szyfrowane połączenie HTTPS.',
+      p7: 'Hasła nigdy nie są przechowywane w postaci jawnej — są hashowane przez Firebase Authentication. Dostęp do danych w Firestore jest chroniony regułami bezpieczeństwa: każdy użytkownik ma dostęp do własnych danych (<code>request.auth.uid == userId</code>) oraz do zadań, które ktoś udostępnił na jego zweryfikowany adres e-mail (odczyt i odhaczanie). Komunikacja z serwerami Firebase odbywa się wyłącznie przez szyfrowane połączenie HTTPS.',
       h9: '9. Zmiany w polityce prywatności',
       p8: 'O istotnych zmianach w polityce prywatności użytkownicy zostaną poinformowani przez toast powiadomienie w aplikacji lub e-mail. Aktualna wersja zawsze dostępna jest pod przyciskiem „Polityka Prywatności" w stopce aplikacji.',
       accept: 'Rozumiem',
@@ -260,6 +331,12 @@ const I18N = {
       listUpdated: 'Zapisano: „{name}"',
       listDeleted: 'Usunięto: „{name}"',
       listRestored: 'Przywrócono domyślne pozycje',
+      shared: 'Udostępniono: {email}',
+      unshared: 'Cofnięto dostęp: {email}',
+      left: 'Usunięto z Twojej listy',
+      incoming: 'Nowe zadanie od {from}: „{name}”',
+      collabDone: '„{name}” — ukończone przez {by}',
+      collabReopened: '„{name}” — przywrócone przez {by}',
       updated: 'Zadanie zaktualizowane!',
       completed: 'Zadanie ukończone!',
       allCleared: 'Wszystkie dane zostały wyczyszczone.',
@@ -339,6 +416,9 @@ const I18N = {
       priorityWord: 'Priorytet',
       categoryWord: 'Kategoria',
       addedWord: 'Dodano',
+      dueWord: 'Termin',
+      descWord: 'Opis',
+      subtasksWord: 'Podpunkty',
       generatedBy: 'Wygenerowano przez TaskManager',
     },
   },
@@ -426,6 +506,32 @@ const I18N = {
       filterCategoryAria: 'Filter by category',
       allPriorities: 'All priorities',
       allCategories: 'All categories',
+      sortManual: 'Custom order',
+      sortDue: 'Due date (soonest)',
+      detailsToggle: 'Details',
+      descLabel: 'Description',
+      descPlaceholder: 'Extra information, links, notes…',
+      dueLabel: 'Due date',
+      subtasksLabel: 'Subtasks',
+      subtaskPlaceholder: 'New subtask…',
+      addSubtask: 'Add',
+      addSubtaskModal: 'Add subtask',
+      removeSubtask: 'Delete subtask: {name}',
+      checkSubtask: 'Subtask: {name}',
+      subtasksLimit: 'Subtask limit reached ({max})',
+      progressAria: 'Subtasks: {done} of {total}',
+      hasNotes: 'Has a description',
+      noDetails: 'No extra details.',
+      lastChange: 'Last change: {by} · {when}',
+      expandAria: 'Show details: {name}',
+      collapseAria: 'Hide details: {name}',
+      dragTitle: 'Drag to reorder',
+      dragAria: 'Reorder: {name}. Drag, or use the up and down arrow keys.',
+      movedAnnounce: 'Moved "{name}" to position {pos} of {total}.',
+      dueToday: 'Today',
+      dueTomorrow: 'Tomorrow',
+      dueYesterday: 'Yesterday',
+      overdue: 'Overdue',
       sortDateDesc: 'Newest',
       sortDateAsc: 'Oldest',
       sortPriorityHigh: 'Priority ↑',
@@ -500,6 +606,50 @@ const I18N = {
         'icon-paw': 'Pets', 'icon-star': 'Star', 'icon-lightbulb': 'Ideas', 'icon-code': 'Code',
       },
     },
+    share: {
+      tabMine: 'Mine',
+      tabShared: 'Shared with me',
+      subtitle: 'Tasks other people shared with you',
+      tabsAria: 'Whose tasks to show',
+      share: 'Share',
+      shareAria: 'Share task: {name}',
+      modalTitle: 'Share task',
+      emailLabel: 'Their email',
+      emailPlaceholder: 'e.g. anna@example.com',
+      submit: 'Share',
+      submitting: 'Sharing…',
+      hint: 'They will see the task after signing in with this address. They can mark it and its subtasks as done, but cannot change the content.',
+      recipientsTitle: 'People with access',
+      none: 'Not shared with anyone yet.',
+      remove: 'Revoke access',
+      removeAria: 'Revoke access: {email}',
+      mail: 'Notify by email',
+      mailAria: 'Notify by email: {email}',
+      mailSubject: 'I shared a task with you in TaskManager',
+      mailBody: 'Hi! I shared the task "{name}" with you. Sign in as {email} at {url} and open the "Shared with me" tab.',
+      errInvalid: 'Enter a valid email address',
+      errSelf: 'That is your own address',
+      errDuplicate: 'This person already has access',
+      errLimit: 'A task can be shared with at most {max} people',
+      errOffline: 'No internet connection',
+      errFailed: 'Sharing failed. Please try again in a moment.',
+      errWrite: 'Could not save the change',
+      guestMsg: 'Sharing needs an account. Sign in to share tasks with others.',
+      from: 'From: {from}',
+      sharedBadgeAria: 'shared with {n}',
+      leave: 'Remove from my list',
+      leaveAria: 'Remove from my list: {name}',
+      leaveTitle: 'Remove from your list?',
+      leaveMsg: '"{name}" will disappear from your list. The owner keeps it and can share it again.',
+      loading: 'Loading…',
+      unavailable: 'Sharing is temporarily unavailable',
+      unavailableHint: 'Please try again later.',
+      emptyTitle: 'Nobody has shared anything with you yet',
+      emptyHint: 'Tasks shared with {email} will show up here.',
+      emptyFiltered: 'No tasks match the filter',
+      deleteTitle: 'Delete a shared task?',
+      deleteMsg: '"{name}" will also disappear for the people it is shared with: {emails}.',
+    },
     modal: { editTitle: 'Edit task', cancel: 'Cancel', save: 'Save changes', confirm: 'Confirm' },
     footer: {
       copyright: '© 2026 TaskManager. All rights reserved.',
@@ -509,7 +659,7 @@ const I18N = {
     },
     privacy: {
       title: 'Privacy Policy',
-      updated: 'Last updated: April 18, 2026',
+      updated: 'Last updated: December 9, 2026',
       h1: '1. Data controller',
       p1: 'The data controller is the owner of the TaskManager application available at <strong>https://w84kubus.github.io/TaskManager/</strong> (hereinafter: the "Controller"). Contact: GitHub profile <a href="https://github.com/w84kubus" target="_blank" rel="noopener">github.com/w84kubus</a>.',
       h2: '2. What data we collect',
@@ -517,6 +667,7 @@ const I18N = {
       d2: '<strong>Name</strong> — provided voluntarily at registration, shown in the interface',
       d3: '<strong>Task content</strong> — tasks added by the user (may contain personal data)',
       d4: '<strong>App settings</strong> — dark mode, notification preferences, custom priorities and categories',
+      d5: '<strong>Shared tasks</strong> — when you share a task, the people you choose see its name, description, due date, subtasks, your name and email address, and the addresses of the other recipients',
       p2: 'We do not collect location data, phone numbers, or payment information.',
       h3: '3. Purpose and legal basis for processing',
       l1: 'Providing the service (account handling, task synchronization) — <strong>Art. 6(1)(b) GDPR</strong> (performance of a contract)',
@@ -528,7 +679,7 @@ const I18N = {
       f2: '<strong>Firebase Firestore</strong> — storage of tasks and settings',
       p4: 'Google LLC applies standard contractual clauses (SCCs) to ensure GDPR-compliant data protection. Google’s privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.',
       h5: '5. Data retention period',
-      p5: 'Data is stored until the user <strong>deletes their account</strong>. Deleting your account permanently removes all data from Firebase Authentication and Firestore. The account deletion option is available under <strong>Settings → Delete account</strong>.',
+      p5: 'Data is stored until the user <strong>deletes their account</strong>. Deleting your account permanently removes all data from Firebase Authentication and Firestore. Deleting your account also removes your address from tasks other people shared with you. The account deletion option is available under <strong>Settings → Delete account</strong>.',
       h6: '6. User rights (GDPR)',
       r1: '<strong>Right of access</strong> — you can download your data (Settings → Export JSON)',
       r2: '<strong>Right to rectification</strong> — you can edit your tasks in the app',
@@ -539,7 +690,7 @@ const I18N = {
       h7: '7. Cookies and local storage',
       p6: 'The application does not use cookies. It uses the browser’s <strong>localStorage</strong> solely to store guest session information and local settings. This data is not transmitted to external servers by the app itself.',
       h8: '8. Data security',
-      p7: 'Passwords are never stored in plain text — they are hashed by Firebase Authentication. Access to Firestore data is protected by security rules: each user can only access their own data (<code>request.auth.uid == userId</code>). Communication with Firebase servers uses encrypted HTTPS only.',
+      p7: 'Passwords are never stored in plain text — they are hashed by Firebase Authentication. Access to Firestore data is protected by security rules: each user can access their own data (<code>request.auth.uid == userId</code>) and tasks that someone shared with their verified email address (read and mark as done). Communication with Firebase servers uses encrypted HTTPS only.',
       h9: '9. Changes to this privacy policy',
       p8: 'Users will be informed of any significant changes to this privacy policy via an in-app toast notification or email. The current version is always available via the "Privacy Policy" button in the app footer.',
       accept: 'Got it',
@@ -552,6 +703,12 @@ const I18N = {
       listUpdated: 'Saved: "{name}"',
       listDeleted: 'Deleted: "{name}"',
       listRestored: 'Default entries restored',
+      shared: 'Shared with {email}',
+      unshared: 'Access revoked: {email}',
+      left: 'Removed from your list',
+      incoming: 'New task from {from}: "{name}"',
+      collabDone: '"{name}" — completed by {by}',
+      collabReopened: '"{name}" — reopened by {by}',
       updated: 'Task updated!',
       completed: 'Task completed!',
       allCleared: 'All data has been cleared.',
@@ -631,6 +788,9 @@ const I18N = {
       priorityWord: 'Priority',
       categoryWord: 'Category',
       addedWord: 'Added',
+      dueWord: 'Due',
+      descWord: 'Description',
+      subtasksWord: 'Subtasks',
       generatedBy: 'Generated by TaskManager',
     },
   },
@@ -665,8 +825,12 @@ const state = {
   filter:        'all',
   filterPriority: '',    // id priorytetu albo '' = wszystkie
   filterCategory: '',    // id kategorii albo '' = wszystkie
-  sort:          'date-desc',
+  sort:          'manual',        // ręczna kolejność; dopóki nic nie przesuniesz = od najnowszych
   search:        '',
+  expanded:      new Set(),      // rozwinięte karty (id zadania albo ścieżka udostępnionego)
+  tasksTab:      'mine',         // 'mine' | 'shared'
+  shared:        [],             // zadania udostępnione mnie przez innych
+  sharedStatus:  'idle',         // 'idle' | 'loading' | 'ready' | 'unavailable'
   darkMode:      false,
   notifications: true,
   currentUser:   null,   // { email, name, provider, uid }
@@ -820,6 +984,7 @@ function applyLanguage(lang) {
   if (document.getElementById('app-wrapper') && !document.getElementById('app-wrapper').hidden) {
     renderTaskList();
     if (!document.getElementById('stats').hidden) renderStats();
+    if (!document.getElementById('share-modal').hidden) renderShareModal();
     const nameEl = document.getElementById('user-name');
     if (nameEl && state.currentUser?.provider === 'guest') nameEl.textContent = t('userMenu.guestMode');
   }
@@ -876,7 +1041,7 @@ function loadState() {
     const prios = localStorage.getItem(userKey('priorities'));
     const cats  = localStorage.getItem(userKey('categories'));
 
-    if (tasks !== null) state.tasks         = JSON.parse(tasks);
+    if (tasks !== null) state.tasks         = normalizeTasks(JSON.parse(tasks));
     if (dark  !== null) state.darkMode      = JSON.parse(dark);
     if (notif !== null) state.notifications = JSON.parse(notif);
     if (prios !== null) state.priorities    = sanitizeList('priorities', JSON.parse(prios));
@@ -928,8 +1093,24 @@ function tasksCol() {
 function firestoreSetTask(task) {
   const col = tasksCol();
   if (!col) return;
+  if (task.sharedWith?.length) task.shareInfo = buildShareInfo(task);
   col.doc(task.id).set(task).catch(e => {
     console.warn('[FB] setTask:', e);
+    if (e.code === 'permission-denied') {
+      showToast(t('toast.syncNoPermission'), 'error', 6000);
+    }
+  });
+}
+
+// Zmiana wybranych pól — nie nadpisuje tego, co w tym czasie zrobił odbiorca udostępnionego zadania
+function firestorePatchTask(task, keys) {
+  const col = tasksCol();
+  if (!col) return;
+  const patch = {};
+  keys.forEach(k => { if (task[k] !== undefined) patch[k] = task[k]; });
+  col.doc(task.id).update(patch).catch(e => {
+    if (e.code === 'not-found') { firestoreSetTask(task); return; }   // zadania nie było jeszcze w chmurze
+    console.warn('[FB] patchTask:', e);
     if (e.code === 'permission-denied') {
       showToast(t('toast.syncNoPermission'), 'error', 6000);
     }
@@ -989,7 +1170,7 @@ async function firestoreLoad() {
     }
     const snap = await tasksCol().get();
     if (!snap.empty) {
-      state.tasks = snap.docs.map(d => d.data());
+      state.tasks = normalizeTasks(snap.docs.map(d => d.data()));
       state.tasks.sort((a, b) => b.createdAt - a.createdAt);
       return true;
     }
@@ -1013,10 +1194,12 @@ function firestoreStartListener() {
 
   _firestoreUnsubscribe = col.onSnapshot(snapshot => {
     let changed = false;
+    const collab = [];   // ukończenia / przywrócenia zrobione przez osoby, którym coś udostępniliśmy
 
     snapshot.docChanges().forEach(change => {
       if (change.doc.metadata.hasPendingWrites) return;
-      const task = change.doc.data();
+      const task = normalizeTask(change.doc.data());
+      if (!task) return;
 
       if (change.type === 'added') {
         if (!state.tasks.find(t => t.id === task.id)) {
@@ -1025,7 +1208,14 @@ function firestoreStartListener() {
         }
       } else if (change.type === 'modified') {
         const idx = state.tasks.findIndex(t => t.id === task.id);
-        if (idx >= 0) { state.tasks[idx] = task; changed = true; }
+        if (idx >= 0) {
+          const by = task.lastActivity?.by;
+          if (by && by !== myEmail() && task.done !== state.tasks[idx].done) {
+            collab.push({ name: task.name, done: task.done, by });
+          }
+          state.tasks[idx] = task;
+          changed = true;
+        }
       } else if (change.type === 'removed') {
         const before = state.tasks.length;
         state.tasks = state.tasks.filter(t => t.id !== task.id);
@@ -1037,7 +1227,12 @@ function firestoreStartListener() {
       localStorage.setItem(userKey('tasks'), JSON.stringify(state.tasks));
       renderTaskList();
       if (!document.getElementById('stats').hidden) renderStats();
-      showToast(t('toast.synced'), 'success', 1800);
+      if (!document.getElementById('share-modal').hidden) renderShareModal();
+      if (collab.length) {
+        collab.forEach(c => showToast(t(c.done ? 'toast.collabDone' : 'toast.collabReopened', c), 'success', 5000));
+      } else {
+        showToast(t('toast.synced'), 'success', 1800);
+      }
     }
   }, err => {
     console.warn('[FB] listener:', err);
@@ -1076,6 +1271,7 @@ function firestoreStartSettingsListener() {
 function stopFirestoreListeners() {
   if (_firestoreUnsubscribe) { _firestoreUnsubscribe(); _firestoreUnsubscribe = null; }
   if (_settingsUnsubscribe)  { _settingsUnsubscribe();  _settingsUnsubscribe  = null; }
+  stopSharedListener();
 }
 
 // Pełna inicjalizacja synchronizacji przy logowaniu / ładowaniu strony
@@ -1108,6 +1304,7 @@ async function firestoreOnLoad() {
 
   firestoreStartListener();
   firestoreStartSettingsListener();
+  startSharedListener();
   return cloudExists;
 }
 
@@ -1355,6 +1552,10 @@ function showAuth() {
 
 function logout() {
   stopFirestoreListeners();
+  resetShared();
+  state.expanded.clear();
+  // niedokończony wpis nie może przejść na następne konto
+  ['task-name', 'task-desc', 'task-due'].forEach(id => { document.getElementById(id).value = ''; });
 
   state.tasks         = [];
   state.filterPriority = '';
@@ -1384,15 +1585,17 @@ function genId() {
   return `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 }
 
-function addTask(name, priority, category) {
-  const task = {
-    id:        genId(),
-    name:      name.trim(),
+function addTask(name, priority, category, details = {}) {
+  const task = normalizeTask({
+    id:          genId(),
+    name:        name.trim(),
     priority,
     category,
-    done:      false,
-    createdAt: Date.now(),
-  };
+    done:        false,
+    createdAt:   Date.now(),
+    description: details.description,
+    dueDate:     details.dueDate,
+  });
   state.tasks.unshift(task);
   saveState();
   firestoreSetTask(task);
@@ -1409,8 +1612,13 @@ function toggleTask(id) {
   const task = state.tasks.find(t => t.id === id);
   if (!task) return null;
   task.done = !task.done;
+  const keys = ['done'];
+  if (task.sharedWith?.length) {
+    task.lastActivity = { by: myEmail(), at: Date.now() };
+    keys.push('lastActivity');
+  }
   saveState();
-  firestoreSetTask(task);
+  firestorePatchTask(task, keys);
   return task;
 }
 
@@ -1418,8 +1626,14 @@ function editTask(id, patch) {
   const task = state.tasks.find(t => t.id === id);
   if (!task) return;
   Object.assign(task, patch);
+  const keys = Object.keys(patch);
+  if (task.sharedWith?.length) {
+    task.shareInfo    = buildShareInfo(task);
+    task.lastActivity = { by: myEmail(), at: Date.now() };
+    keys.push('shareInfo', 'lastActivity');
+  }
   saveState();
-  firestoreSetTask(task);
+  firestorePatchTask(task, keys);
 }
 
 /* ============================================================
@@ -1436,10 +1650,12 @@ function getVisibleTasks() {
 
   if (state.search.trim()) {
     const q = state.search.trim().toLowerCase();
-    list = list.filter(t => t.name.toLowerCase().includes(q));
+    list = list.filter(t => taskMatches(t, q));     // nazwa, opis i podpunkty
   }
 
   switch (state.sort) {
+    case 'manual':        list.sort(compareManual); break;
+    case 'due-asc':       list.sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999') || compareManual(a, b)); break;
     case 'date-asc':      list.sort((a, b) => a.createdAt - b.createdAt); break;
     case 'date-desc':     list.sort((a, b) => b.createdAt - a.createdAt); break;
     case 'priority-high': list.sort((a, b) => priorityRank(a.priority) - priorityRank(b.priority)); break;
@@ -1495,63 +1711,30 @@ function iconSvg(name, extraClass = '') {
    RENDEROWANIE LISTY ZADAŃ
    ============================================================ */
 function renderTaskList() {
-  const ul         = document.getElementById('task-list');
-  const emptyState = document.getElementById('empty-state');
-  const tasks      = getVisibleTasks();
+  // W trakcie przeciągania nie przebudowujemy listy (np. po synchronizacji) — zrobi to koniec przeciągania
+  if (isDragging()) return;
+
+  const ul    = document.getElementById('task-list');
+  const tasks = getVisibleTasks();
+  const ui    = snapshotListUi(ul);
 
   updateManageCounts();
   ul.innerHTML = '';
 
-  if (tasks.length === 0) {
-    emptyState.hidden = false;
-    return;
-  }
-
-  emptyState.hidden = true;
-
   tasks.forEach(task => {
-    const prio  = listItem('priorities', task.priority);
-    const cat   = listItem('categories', task.category);
-    const prioText = priorityLabel(task.priority);
-    const catText  = categoryLabel(task.category);
-
-    const li = document.createElement('li');
-    // klasa pc-<kolor> ustawia --pc: kolor lewej krawędzi i badge'a priorytetu (kolor z białej listy, nie z danych)
-    li.className  = `task-item${task.done ? ' done' : ''}${prio ? ` pc-${prio.color}` : ''}`;
-    li.dataset.id = task.id;
-    li.setAttribute('role', 'listitem');
-
-    li.innerHTML = `
-      <button class="task-checkbox" data-action="toggle"
-        aria-label="${task.done ? t('tasks.toggleToActive') : t('tasks.toggleToDone')}"
-        title="${task.done ? t('tasks.titleDone') : t('tasks.titleUndone')}"
-      >${task.done ? iconSvg('icon-check') : ''}</button>
-
-      <div class="task-content">
-        <div class="task-name">${escHtml(task.name)}</div>
-        <div class="task-meta">
-          <span class="badge badge-prio"
-                aria-label="${escAttr(prioText)}">
-            ${iconSvg('icon-dot')} ${escHtml(prioText)}
-          </span>
-          <span class="badge badge-cat"
-                aria-label="${escAttr(catText)}">
-            ${iconSvg(cat ? cat.icon : 'icon-package')} ${escHtml(catText)}
-          </span>
-          <span class="task-date">${relativeTime(task.createdAt)}</span>
-        </div>
-      </div>
-
-      <div class="task-actions">
-        <button class="task-btn edit"   data-action="edit"
-                aria-label="${escAttr(t('tasks.editAria', { name: task.name }))}" title="${t('tasks.editTitle')}">${iconSvg('icon-edit')}</button>
-        <button class="task-btn delete" data-action="delete"
-                aria-label="${escAttr(t('tasks.deleteAria', { name: task.name }))}"  title="${t('tasks.deleteTitle')}">${iconSvg('icon-x')}</button>
-      </div>
-    `;
-
-    ul.appendChild(li);
+    const prio = listItem('priorities', task.priority);
+    const cat  = listItem('categories', task.category);
+    ul.appendChild(buildTaskCard(task, {
+      key:       task.id,
+      prio:      { color: prio?.color, label: priorityLabel(task.priority) },
+      cat:       { icon: cat ? cat.icon : 'icon-package', label: categoryLabel(task.category) },
+      owner:     true,
+      draggable: state.sort === 'manual' && tasks.length > 1,
+    }));
   });
+
+  restoreListUi(ul, ui);
+  renderSharedViews();   // zakładki „Moje / Udostępnione", lista udostępnionych i pusty stan
 }
 
 /* ============================================================
@@ -1710,6 +1893,9 @@ function openModal(taskId) {
   document.getElementById('edit-task-name').value     = task.name;
   setSelectValue('edit-task-priority', task.priority);
   setSelectValue('edit-task-category', task.category);
+  document.getElementById('edit-task-desc').value = task.description;
+  document.getElementById('edit-task-due').value  = task.dueDate;
+  renderSubtaskEditor(task.subtasks);
 
   clearError(
     document.getElementById('edit-task-name'),
@@ -1758,7 +1944,7 @@ function exportDataAsync() {
       try {
         const payload = {
           exportedAt: new Date().toISOString(),
-          version:    '2.1.0',
+          version:    '2.2.0',
           priorities: state.priorities,
           categories: state.categories,
           tasks:      state.tasks,
@@ -1832,6 +2018,12 @@ function exportTxtAsync() {
             lines.push(`${i + 1}. ${status} ${task.name}`);
             lines.push(`     ${ex.priorityWord} : ${priority}`);
             lines.push(`     ${ex.categoryWord} : ${category}`);
+            if (task.dueDate)     lines.push(`     ${ex.dueWord} : ${dueInfo(task.dueDate).full}`);
+            if (task.description) lines.push(`     ${ex.descWord} :`, ...task.description.split('\n').map(l => `       ${l}`));
+            if (task.subtasks.length) {
+              lines.push(`     ${ex.subtasksWord} :`);
+              task.subtasks.forEach(sub => lines.push(`       [${task.doneSubtasks.includes(sub.id) ? '✓' : ' '}] ${sub.text}`));
+            }
             lines.push(`     ${ex.addedWord} : ${created}`);
             lines.push('');
           });
@@ -1883,8 +2075,9 @@ async function deleteAccount() {
     btn.textContent = t('settings.deleting');
 
     try {
-      // 1. Zatrzymaj listenery Firestore
+      // 1. Zatrzymaj listenery Firestore i zdejmij swój adres z cudzych udostępnień
       stopFirestoreListeners();
+      await leaveAllShares();
 
       // 2. Usuń wszystkie zadania z Firestore
       const col = tasksCol();
@@ -1908,6 +2101,8 @@ async function deleteAccount() {
       // 5. Pokaż ekran logowania
       state.currentUser = null;
       state.tasks = [];
+      resetShared();
+      state.expanded.clear();
       state.filterPriority = '';
       state.filterCategory = '';
       state.priorities = defaultList('priorities');
@@ -1962,6 +2157,7 @@ function clearAll() {
   state.notifications = true;
   listEdit.priorities = null;
   listEdit.categories = null;
+  state.expanded.clear();
   saveState();
   firestoreSyncSettings();
   firestoreSyncLists();
@@ -2206,6 +2402,8 @@ function setupAuthEvents() {
    isFreshLogin = false → ciche przywrócenie (page reload)
    ============================================================ */
 async function onLoginSuccess(isFreshLogin = true) {
+  resetShared();
+  state.expanded.clear();
   state.tasks         = [];
   state.filterPriority = '';
   state.filterCategory = '';
@@ -2493,6 +2691,11 @@ function renderListControls() {
 function commitLists() {
   state.priorities = sanitizeList('priorities', state.priorities);
   state.categories = sanitizeList('categories', state.categories);
+  // odbiorcy widzą nazwy i kolory z udostępnienia — odśwież je po zmianie list
+  state.tasks.filter(x => x.sharedWith?.length).forEach(x => {
+    x.shareInfo = buildShareInfo(x);
+    firestorePatchTask(x, ['shareInfo']);
+  });
   saveState();
   firestoreSyncLists();
   renderListControls();
@@ -2602,7 +2805,7 @@ function removeItem(kind, id) {
     () => {
       // zadania z usuwaną pozycją przechodzą na pozycję zastępczą — żadne zadanie nie zostaje „w próżni"
       state.tasks.forEach(task => {
-        if (task[cfg.taskKey] === id) { task[cfg.taskKey] = target.id; firestoreSetTask(task); }
+        if (task[cfg.taskKey] === id) { task[cfg.taskKey] = target.id; firestorePatchTask(task, [cfg.taskKey]); }
       });
       state[kind] = state[kind].filter(i => i.id !== id);
       if (listEdit[kind] === id) cancelEdit(kind);
@@ -2684,6 +2887,9 @@ function setupListEvents() {
    ============================================================ */
 function setupEvents() {
   setupListEvents();
+  setupDetailsEvents();
+  setupReorder();
+  setupSharingEvents();
 
   /* ── Nawigacja (click) ─────────────────────────────────── */
   document.querySelectorAll('.nav-link').forEach(link => {
@@ -2707,11 +2913,15 @@ function setupEvents() {
       return;
     }
 
-    addTask(name, priority, category);
+    const descInput = document.getElementById('task-desc');
+    const dueInput  = document.getElementById('task-due');
+    addTask(name, priority, category, { description: descInput.value, dueDate: dueInput.value });
     renderTaskList();
     showToast(t('toast.added', { name: name.trim() }), 'success');
 
     nameInput.value = '';
+    descInput.value = '';
+    dueInput.value  = '';
     nameInput.focus();
   });
 
@@ -2736,21 +2946,62 @@ function setupEvents() {
       case 'delete': {
         const task = state.tasks.find(t => t.id === taskId);
         if (!task) break;
-        li.style.transition = 'opacity .2s, transform .2s';
-        li.style.opacity    = '0';
-        li.style.transform  = 'translateX(20px)';
-        setTimeout(() => {
-          removeTask(taskId);
-          renderTaskList();
-          showToast(t('toast.deleted', { name: task.name }), 'warning');
-        }, 200);
+        const remove = () => {
+          li.style.transition = 'opacity .2s, transform .2s';
+          li.style.opacity    = '0';
+          li.style.transform  = 'translateX(20px)';
+          setTimeout(() => {
+            removeTask(taskId);
+            state.expanded.delete(taskId);
+            renderTaskList();
+            showToast(t('toast.deleted', { name: task.name }), 'warning');
+          }, 200);
+        };
+        // udostępnione zadanie znika też innym — o to warto zapytać
+        if (task.sharedWith?.length) {
+          openConfirm(t('share.deleteTitle'), t('share.deleteMsg', { name: task.name, emails: task.sharedWith.join(', ') }), remove);
+        } else {
+          remove();
+        }
         break;
       }
 
       case 'edit':
         openModal(taskId);
         break;
+
+      case 'expand':
+        toggleExpanded(taskId);
+        renderTaskList();
+        break;
+
+      case 'share':
+        openShareModal(taskId);
+        break;
+
+      case 'subtask':
+        toggleSubtask(taskId, btn.dataset.sid);
+        renderTaskList();
+        break;
+
+      case 'subtask-delete':
+        removeSubtask(taskId, btn.dataset.sid);
+        renderTaskList();
+        break;
     }
+  });
+
+  /* ── Nowy podpunkt w rozwiniętej karcie (submit) ───────── */
+  document.getElementById('task-list').addEventListener('submit', e => {
+    e.preventDefault();
+    const input  = e.target.querySelector('input');
+    const taskId = e.target.closest('.task-item')?.dataset.id;
+    const value  = input.value;
+    input.value = '';                                  // przed przerysowaniem, żeby szkic nie wrócił
+    if (!addSubtask(taskId, value)) { input.value = value; return; }
+    renderTaskList();
+    [...document.querySelectorAll('#task-list .task-item')]
+      .find(li => li.dataset.id === taskId)?.querySelector('.subtask-add input')?.focus();
   });
 
   /* ── Przyciski filtrów (click) ─────────────────────────── */
@@ -2876,10 +3127,17 @@ function setupEvents() {
       return;
     }
 
-    editTask(document.getElementById('edit-task-id').value, {
-      name:     nameInput.value.trim(),
-      priority: document.getElementById('edit-task-priority').value,
-      category: document.getElementById('edit-task-category').value,
+    const taskId   = document.getElementById('edit-task-id').value;
+    const subtasks = readSubtaskEditor();
+    const kept     = new Set(subtasks.map(x => x.id));
+    editTask(taskId, {
+      name:         nameInput.value.trim(),
+      priority:     document.getElementById('edit-task-priority').value,
+      category:     document.getElementById('edit-task-category').value,
+      description:  cleanText(document.getElementById('edit-task-desc').value, DESC_MAX, true),
+      dueDate:      validDate(document.getElementById('edit-task-due').value),
+      subtasks,
+      doneSubtasks: (state.tasks.find(x => x.id === taskId)?.doneSubtasks || []).filter(id => kept.has(id)),
     });
 
     closeModal();
